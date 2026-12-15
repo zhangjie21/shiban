@@ -1,12 +1,12 @@
 // 每次发布静态资源变更时同时更新版本，完整下载后才替换旧版。
-const version = 'shiban-pocket-f46573d8256f'
+const version = 'shiban-pocket-grades-v1'
 const root = self.registration.scope
-const urls = ["./", "shiban.js", "style.css", "offline.js", "manifest.json", "icon-192.png", "icon-512.png"].map(path=>new URL(path,root).href)
+const urls = ["./", "shiban.js", "style.css", "offline.js", "manifest.json", "icon-192.png", "icon-512.png", "produce.webp"].map(path=>new URL(path,root).href)
 const entry = new URL('index.html',root).href
 const match = (cache,url) => cache.match(url,{ignoreVary:true})
 
 async function storeFile(cache,url) {
-  const response = await fetch(url,{cache:'default',credentials:'same-origin'})
+  const response = await fetch(url,{cache:'reload',credentials:'same-origin'})
   if (!response.ok || response.redirected || (url!==root && /text\/html/.test(response.headers.get('Content-Type')||''))) {
     throw Error('无法下载应用资源')
   }

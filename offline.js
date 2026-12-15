@@ -1,8 +1,8 @@
 'use strict'
 const homeIcon = navigator.standalone===true || matchMedia('(display-mode: standalone)').matches
 const pocketStates = {
-  saving:['正在保存','请保持联网，正在保存食物库、食谱和图片。'],
-  ready:['可离线使用','已保存 '+foods.length+' 项食物资料、'+recipes.length+' 份图文食谱和饮食指南。关闭网络后，仍能查食物、看做法、换餐和使用购物清单。'],
+  saving:['正在保存','请保持联网，正在保存食物分级资料。'],
+  ready:['可离线使用','已保存 '+foods.length+' 项分级资料。离线时可以搜索食物、查看分级和适用条件，也可以使用收藏。'],
   error:['未完成保存','请连接网络并检查手机储存空间。在 Safari 或主屏幕的“食伴”中打开后，轻点“重新保存”。']
 }
 let pocketState='saving',checking=false
@@ -10,15 +10,15 @@ window.updatePocket=()=>{
   const el=document.querySelector('.pocket')
   el.dataset.state=pocketState
   el.innerHTML=ico(pocketState==='ready'?'CircleCheck':pocketState==='saving'?'RefreshCw':'TriangleAlert',15)+pocketStates[pocketState][0]
-  if(stack.at(-1)?.action==='pocket')showSheet()
+  if(dialog.open && dialog.dataset.view==='pocket') $('#pocketContent').innerHTML=pocketGuide()
 }
 function pocketGuide(){
   const [label,text]=pocketStates[pocketState]
   return '<h2>'+label+'</h2><p class="pocket-info">'+text+'</p>'+
     (pocketState==='error'?'<button class="primary" data-act="retry">重新保存</button>':'')+
     (homeIcon?'':'<h3>添加到 iPhone 主屏幕</h3><ol><li>在 Safari 打开本页，轻点共享按钮。</li><li>选择“添加到主屏幕”，打开“作为网页 App 打开”，轻点“添加”。</li><li>保持联网，从主屏幕打开“食伴”，等顶部显示“可离线使用”。</li></ol>')+
-    '<h3>怎么确认已经保存？</h3><p>打开飞行模式并关闭 Wi-Fi，完全退出食伴，再从主屏幕打开，搜索“豆浆”或查看当天食谱。</p>'+
-    '<p class="fine">访问参考资料原文需要网络。清除网站数据或系统回收储存空间后，需重新联网保存。收藏、菜单与勾选记录只保存在本机。</p>'
+    '<h3>怎么确认已经保存？</h3><p>打开飞行模式并关闭 Wi-Fi，完全退出食伴，再从主屏幕打开，搜索“豆浆”并查看分级。</p>'+
+    '<p class="fine">访问参考资料原文需要网络。清除网站数据或系统回收储存空间后，需重新联网保存。食物收藏只保存在本机。</p>'
 }
 function within(promise,millis) {
   let timer
